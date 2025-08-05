@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEO's First 90 Days: A Strategic Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1f2937; /* Dark gray for body text */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 384px;
+            }
+        }
+        .flowchart-step {
+            border-width: 2px;
+            border-style: solid;
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .flowchart-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .flowchart-connector {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .flowchart-connector {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-grow: 1;
+                height: 2px;
+                background-color: #004D40; /* Dark Teal */
+            }
+        }
+        .icon-bg {
+            background-color: #FBAF00;
+            color: #006494;
+        }
+        .modal {
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content-container {
+            max-width: 90%;
+            max-height: 90vh;
+        }
+        .icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .icon-circle.primary {
+            background-color: #004D40; /* Dark Teal */
+        }
+        .icon-circle.secondary {
+            background-color: #FF8C00; /* Deep Orange Accent */
+        }
+        .icon-circle.tertiary {
+            background-color: #D85300; /* Deep Orange */
+        }
+        .icon-circle.quaternary {
+            background-color: #001F3F; /* Navy */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12 md:mb-16">
+            <h1 class="text-4xl md:text-6xl font-black text-[#001F3F] mb-2">First 90 Days</h1>
+            <p class="text-xl md:text-2xl font-semibold text-[#004D40]">A Strategic Blueprint for Growth at Riverina Community College</p>
+        </header>
+
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#001F3F] mb-8">Our Guiding Principles</h2>
+            <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Our purpose is to serve the community through accessible and quality education. The following principles represent the key values we are committed to upholding.</p>
+
+            <div class="flex flex-col items-center justify-center space-y-8">
+                <!-- Community Principle as the central theme -->
+                <div id="community" class="w-full max-w-sm rounded-lg bg-white p-6 shadow-xl text-center border-t-4 border-[#D85300] cursor-pointer hover:shadow-2xl transition-shadow">
+                    <div class="icon-circle tertiary"><i class="fas fa-house-user"></i></div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-[#001F3F] mb-2">Community</h3>
+                    <p class="text-gray-600 text-base md:text-lg">Our purpose is to serve the community through accessible and quality education.</p>
+                </div>
+        
+                <!-- A grid for the other principles as poll results -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-4xl">
+                    <div id="unity" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#004D40] cursor-pointer hover:shadow-xl hover:scale-105 transition-all">
+                        <div class="icon-circle primary"><i class="fas fa-handshake"></i></div>
+                        <h3 class="text-xl font-bold text-[#001F3F] mb-2">Unity</h3>
+                        <p class="text-gray-600">Working as a cohesive team with a shared purpose to achieve our mission.</p>
+                    </div>
+        
+                    <div id="empathy" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#FF8C00] cursor-pointer hover:shadow-xl hover:scale-105 transition-all">
+                        <div class="icon-circle secondary"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h3 class="text-xl font-bold text-[#001F3F] mb-2">Empathy</h3>
+                        <p class="text-gray-600">Treating every individual with respect, dignity, and compassion.</p>
+                    </div>
+        
+                    <div id="diversity" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#D85300] cursor-pointer hover:shadow-xl hover:scale-105 transition-all">
+                        <div class="icon-circle tertiary"><i class="fas fa-seedling"></i></div>
+                        <h3 class="text-xl font-bold text-[#001F3F] mb-2">Diversity</h3>
+                        <p class="text-gray-600">Celebrating diverse skills, backgrounds, and perspectives in an inclusive workplace.</p>
+                    </div>
+                    
+                    <div id="equity" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#001F3F] cursor-pointer hover:shadow-xl hover:scale-105 transition-all">
+                        <div class="icon-circle quaternary"><i class="fas fa-scale-balanced"></i></div>
+                        <h3 class="text-xl font-bold text-[#001F3F] mb-2">Equity</h3>
+                        <p class="text-gray-600">Actively removing barriers to ensure fair and accessible opportunities for all.</p>
+                    </div>
+        
+                    <div id="integrity" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#FF8C00] cursor-pointer hover:shadow-xl hover:scale-105 transition-all">
+                        <div class="icon-circle secondary"><i class="fas fa-gem"></i></div>
+                        <h3 class="text-xl font-bold text-[#001F3F] mb-2">Integrity</h3>
+                        <p class="text-gray-600">Inspiring trust through honesty, transparency, and accountability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 md:mb-20">
+            <h2 class="text-3xl font-bold text-center text-[#001F3F] mb-10">The 90-Day Roadmap</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center w-full">
+                <div class="w-full md:w-1/3 p-4">
+                    <div id="phase1" class="flowchart-step bg-white p-6 rounded-lg shadow-lg border-[#004D40]">
+                        <h3 class="text-2xl font-bold text-[#001F3F]">Days 1-30</h3>
+                        <p class="font-semibold text-[#004D40] mb-2">Listen & Learn</p>
+                        <p class="text-gray-600">Deep dive into operations, culture, and stakeholder needs. Build trust and gather critical intelligence.</p>
+                    </div>
+                </div>
+                <div class="w-16 h-8 md:w-auto md:h-auto flex items-center justify-center">
+                    <div class="w-full h-2 md:h-auto md:w-auto flowchart-connector"></div>
+                </div>
+                <div class="w-full md:w-1/3 p-4">
+                    <div id="phase2" class="flowchart-step bg-white p-6 rounded-lg shadow-lg border-[#FF8C00]">
+                        <h3 class="text-2xl font-bold text-[#001F3F]">Days 31-60</h3>
+                        <p class="font-semibold text-[#004D40] mb-2">Assess & Plan</p>
+                        <p class="text-gray-600">Synthesise findings into a draft strategic plan. Define KPIs and identify growth opportunities.</p>
+                    </div>
+                </div>
+                 <div class="w-16 h-8 md:w-auto md:h-auto flex items-center justify-center">
+                    <div class="w-full h-2 md:h-auto md:w-auto flowchart-connector"></div>
+                </div>
+                <div class="w-full md:w-1/3 p-4">
+                    <div id="phase3" class="flowchart-step bg-white p-6 rounded-lg shadow-lg border-[#D85300]">
+                        <h3 class="text-2xl font-bold text-[#001F3F]">Days 61-90</h3>
+                        <p class="font-semibold text-[#004D40] mb-2">Act & Implement</p>
+                        <p class="text-gray-600">Execute the strategic plan. Launch pilot programs, roll out new processes, and communicate the vision.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold text-center text-[#001F3F] mb-4">Phase 1 Focus: Discovery</h3>
+                <p class="text-center text-gray-600 mb-6">The initial 30 days are dedicated to understanding the organisation from all angles.</p>
+                <div class="chart-container">
+                    <canvas id="phase1Chart" style="cursor: pointer;"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold text-center text-[#001F3F] mb-4">Phase 2 Focus: Strategic Planning</h3>
+                 <p class="text-center text-gray-600 mb-6">The second month shifts to building the future.</p>
+                <div class="chart-container">
+                    <canvas id="phase2Chart" style="cursor: pointer;"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg md:col-span-2">
+                <h3 class="text-2xl font-bold text-center text-[#001F3F] mb-4">Phase 3 Focus: Projected Impact</h3>
+                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">The final phase is about execution.</p>
+                <div class="chart-container max-w-4xl">
+                    <canvas id="phase3Chart" style="cursor: pointer;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-12 md:mt-20">
+            <h2 class="text-3xl font-bold text-center text-[#001F3F] mb-8">Our Core Strategic Goals</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div id="goal1" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#004D40] cursor-pointer">
+                    <div class="icon-circle primary"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="text-xl font-bold text-[#001F3F] mb-2">Program Innovation</h3>
+                    <p class="text-gray-600">Proactively identify and meet community needs with relevant, impactful educational programs.</p>
+                </div>
+                <div id="goal2" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#FF8C00] cursor-pointer">
+                    <div class="icon-circle secondary"><i class="fas fa-users-gear"></i></div>
+                    <h3 class="text-xl font-bold text-[#001F3F] mb-2">Empowered Workforce</h3>
+                    <p class="text-gray-600">Build a skilled, capable, and supported team to deliver exceptional training.</p>
+                </div>
+                <div id="goal3" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#D85300] cursor-pointer">
+                    <div class="icon-circle tertiary"><i class="fas fa-arrow-trend-up"></i></div>
+                    <h3 class="text-xl font-bold text-[#001F3F] mb-2">Sustainable Growth</h3>
+                    <p class="text-gray-600">Ensure financial health by expanding services and fostering strong partnerships.</p>
+                </div>
+                <div id="goal4" class="bg-white p-6 rounded-lg shadow-md text-center border-t-4 border-[#001F3F] cursor-pointer">
+                    <div class="icon-circle quaternary"><i class="fas fa-gears"></i></div>
+                    <h3 class="text-xl font-bold text-[#001F3F] mb-2">Operational Excellence</h3>
+                    <p class="text-gray-600">Drive continuous improvement and ensure full compliance with all standards.</p>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+
+    <footer class="text-center p-6 mt-8">
+        <p class="text-gray-500">&copy; 2025 Riverina Community College. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Modal Structure -->
+    <div id="modal" class="modal fixed inset-0 hidden flex items-center justify-center p-4 z-50">
+        <div class="modal-content-container bg-white rounded-lg shadow-xl p-6 md:p-8 w-full max-w-2xl overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-2xl font-bold text-[#001F3F]"></h3>
+                <button id="close-modal" class="text-gray-400 hover:text-gray-600 text-3xl font-bold">
+                    &times;
+                </button>
+            </div>
+            <div id="modal-content" class="text-gray-700 leading-relaxed space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        const wrapLabel = (label, maxWidth) => {
+            if (label.length <= maxWidth) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            }
+            return label;
+        };
+        
+        const sharedChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            family: "'Inter', sans-serif",
+                            size: 12
+                        },
+                        color: '#374151'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#001F3F', // Navy
+                    titleFont: {
+                        family: "'Inter', sans-serif",
+                        weight: 'bold',
+                        size: 14
+                    },
+                    bodyFont: {
+                        family: "'Inter', sans-serif",
+                        size: 12
+                    },
+                    padding: 12,
+                    cornerRadius: 8
+                }
+            }
+        };
+
+        // Modal content for the chart segments
+        const detailedContent = {
+            boardEngagement: {
+                title: "Board & Stakeholder Engagement",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Understand the Board's Vision:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Hold initial one-on-one meetings with each Board member to understand their individual perspectives on the college's mission, strengths, weaknesses, opportunities, and threats.</li>
+                        <li>Request a full briefing on the college's current strategic plan, recent Board meeting minutes, and financial statements.</li>
+                        <li>Clarify the Board's immediate expectations and priorities for the new CEO role.</li>
+                    </ul>
+                `
+            },
+            peopleCulture: {
+                title: "People & Culture Meetings",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">People & Culture:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Conduct one-on-one meetings with each direct report to build trust, understand their roles, and identify their key challenges and support needs.</li>
+                        <li>Review current performance plans and assess the team's professional development needs.</li>
+                        <li>Schedule informal meetings with trainers and other staff to understand the on-the-ground reality of delivering quality training and to gauge team morale.</li>
+                        <li>Begin to assess the overall wellbeing and work environment of the team.</li>
+                    </ul>
+                `
+            },
+            operationalFinancial: {
+                title: "Operational & Financial Deep Dive",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Operational & Financial Deep Dive:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Gain a full understanding of the college’s day-to-day operations and administrative processes.</li>
+                        <li>Review all key business targets, revenue streams, and program offerings.</li>
+                        <li>Analyse recent business performance, including participant numbers, course completions, and customer feedback.</li>
+                    </ul>
+                `
+            },
+            complianceStandards: {
+                title: "Compliance & Standards Assessment",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Compliance & Standards:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Begin a comprehensive review of all current ASQA compliance documentation, policies, and procedures.</li>
+                        <li>Assess the college's readiness for the 2025 standards and identify any immediate gaps.</li>
+                        <li>Review all other relevant legislative and contractual requirements.</li>
+                    </ul>
+                `
+            },
+            strategicPlanning: {
+                title: "Strategic Planning & Goal Setting",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Key Initiatives:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Develop a draft 3-year strategic plan with a clear focus on compliance, revenue growth, and continuous improvement. This plan should be informed by feedback from the Board and staff.</li>
+                        <li>In collaboration with direct reports, develop new, aligned strategic goals and key performance indicators (KPIs) for each department.</li>
+                        <li>Create a support and mentorship plan for direct reports, addressing the needs identified in the first 30 days.</li>
+                    </ul>
+                `
+            },
+            businessDevelopment: {
+                title: "Business Development & Growth",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Key Initiatives:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Conduct a market analysis to identify new opportunities, both locally and through best practices of successful colleges (e.g., VERTO).</li>
+                        <li>Begin to research and vet potential new program offerings that align with community needs and market demand.</li>
+                        <li>Develop a preliminary plan for driving both current and new business opportunities, including potential partnerships and marketing strategies.</li>
+                    </ul>
+                `
+            },
+            operationalExcellence: {
+                title: "Continuous Improvement & Operational Excellence",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Key Initiatives:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Outline a strategy for continuous improvement, focusing on key areas such as policies, processes, and ways of working.</li>
+                        <li>Begin developing a comprehensive audit tool for all aspects of the college, incorporating best practices from other institutions.</li>
+                        <li>Create a transition plan with benchmarks to ensure full compliance with ASQA 2025 standards.</li>
+                    </ul>
+                `
+            },
+            executeStrategicPriorities: {
+                title: "Execute Strategic Priorities",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Key Initiatives:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Present the final 3-year strategic plan to the Board for approval.</li>
+                        <li>Begin the implementation of the new strategies, starting with high-impact, low-risk initiatives.</li>
+                        <li>Launch a pilot for at least one new business opportunity or program offering.</li>
+                    </ul>
+                `
+            },
+            complianceQualityManagement: {
+                title: "Compliance & Quality Management",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Key Initiatives:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Formally roll out the ASQA compliance transition plan and conduct the first internal audit using the new audit tool.</li>
+                        <li>Establish a regular schedule for reviewing and updating policies to ensure ongoing compliance.</li>
+                        <li>Implement the professional development and mentorship program for trainers and staff to ensure quality and compliant training.</li>
+                    </ul>
+                `
+            },
+            communicationCulture: {
+                title: "Communication & Culture",
+                content: `
+                    <h4 class="text-xl font-bold mt-4 mb-2">Key Initiatives:</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Hold a town hall meeting or all-hands presentation to share the new strategic vision with the entire college team, emphasising their role in the journey.</li>
+                        <li>Establish a continuous improvement feedback loop to gather input from staff and participants.</li>
+                        <li>Formalise regular check-ins with the Board and direct reports to track progress against KPIs and ensure accountability.</li>
+                    </ul>
+                `
+            },
+            community: {
+                title: "Community",
+                content: `
+                    <p>Our guiding principle of Community is at the heart of our mission. It means:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Centring all our decisions and programs around the needs of the Riverina region.</li>
+                        <li>Building strong, reciprocal relationships with local organisations, businesses, and individuals.</li>
+                        <li>Ensuring our educational offerings are accessible, relevant, and impactful for the people we serve.</li>
+                    </ul>
+                `
+            },
+            // Existing content for other principles and roadmap phases
+            unity: {
+                title: "Unity",
+                content: `
+                    <p>Our commitment to Unity means fostering a cohesive team with a shared purpose. This is achieved through:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Encouraging cross-functional collaboration and communication.</li>
+                        <li>Aligning individual and team goals with the college’s mission.</li>
+                        <li>Promoting a supportive environment where every team member feels valued and heard.</li>
+                    </ul>
+                `
+            },
+            empathy: {
+                title: "Empathy",
+                content: `
+                    <p>The principle of Empathy guides our interactions with all individuals. It involves:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Listening actively and seeking to understand diverse perspectives.</li>
+                        <li>Creating a culture of respect, dignity, and compassion for staff and participants alike.</li>
+                        <li>Adapting our approach to support the unique needs and challenges of others.</li>
+                    </ul>
+                `
+            },
+            diversity: {
+                title: "Diversity",
+                content: `
+                    <p>We celebrate Diversity by valuing the unique skills, backgrounds, and perspectives of every individual. This is foundational to our success and includes:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Building an inclusive workplace where everyone can thrive.</li>
+                        <li>Actively seeking out diverse voices in our decision-making processes.</li>
+                        <li>Recognising that different experiences lead to richer ideas and better solutions.</li>
+                    </ul>
+                `
+            },
+            equity: {
+                title: "Equity",
+                content: `
+                    <p>Our focus on Equity means we are dedicated to ensuring fair and accessible opportunities for all. We work to:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Proactively identify and remove barriers to participation and success.</li>
+                        <li>Allocate resources in a way that addresses historical and systemic disadvantages.</li>
+                        <li>Ensure our policies and practices provide a level playing field for everyone.</li>
+                    </ul>
+                `
+            },
+            integrity: {
+                title: "Integrity",
+                content: `
+                    <p>We inspire trust through a commitment to Integrity. This is demonstrated by:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Upholding the highest standards of honesty and ethical conduct in all our work.</li>
+                        <li>Being transparent in our communications and decision-making.</li>
+                        <li>Holding ourselves accountable for our actions and commitments.</li>
+                    </ul>
+                `
+            },
+            phase1: {
+                title: "Days 1-30: Listen & Learn Phase",
+                content: `
+                    <p>The primary objective is to gain a deep understanding of the college's current state, culture, and key stakeholders. This involves:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Holding one-on-one meetings with each Board member and direct report.</li>
+                        <li>Conducting an in-depth review of financial statements, performance plans, and operational processes.</li>
+                        <li>Assessing current ASQA compliance documentation and identifying immediate gaps.</li>
+                    </ul>
+                `
+            },
+            phase2: {
+                title: "Days 31-60: Assess & Plan Phase",
+                content: `
+                    <p>Building on the knowledge gained, this phase is dedicated to synthesising information and developing a clear roadmap. Key actions include:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Developing a draft 3-year strategic plan with a focus on compliance and growth.</li>
+                        <li>Conducting a market analysis to identify new program and partnership opportunities.</li>
+                        <li>Creating a comprehensive audit tool and a transition plan for ASQA 2025 standards.</li>
+                    </ul>
+                `
+            },
+            phase3: {
+                title: "Days 61-90: Act & Implement Phase",
+                content: `
+                    <p>With a solid plan in place, this phase is about putting the strategy into motion. This includes:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Presenting the strategic plan to the Board for approval.</li>
+                        <li>Launching pilot programs and new business opportunities.</li>
+                        <li>Formally rolling out the ASQA compliance transition plan and mentorship programs.</li>
+                        <li>Communicating the new strategic vision to the entire team.</li>
+                    </ul>
+                `
+            },
+            goal1: {
+                title: "Strategic Goal: Program Innovation",
+                content: `
+                    <p>Our goal is to proactively identify and build the capacity to meet the evolving needs of the community. This means:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Conducting regular community needs assessments.</li>
+                        <li>Developing innovative and relevant vocational and community programs.</li>
+                        <li>Creating new learning pathways that lead to sustainable employment.</li>
+                    </ul>
+                `
+            },
+            goal2: {
+                title: "Strategic Goal: Empowered Workforce",
+                content: `
+                    <p>We are committed to building a highly skilled and capable workforce. This will be achieved by:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Providing ongoing professional development and training for all staff.</li>
+                        <li>Implementing a robust mentorship and supervision framework.</li>
+                        <li>Fostering a supportive and inclusive workplace focused on staff wellbeing.</li>
+                    </ul>
+                `
+            },
+            goal3: {
+                title: "Strategic Goal: Sustainable Growth",
+                content: `
+                    <p>To ensure the long-term health of our organisation, we will focus on sustainable growth by:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Expanding our products and services to new markets.</li>
+                        <li>Actively seeking opportunities for strategic partnerships and collaborations.</li>
+                        <li>Diversifying our revenue streams to become more resilient.</li>
+                    </ul>
+                `
+            },
+            goal4: {
+                title: "Strategic Goal: Operational Excellence",
+                content: `
+                    <p>We will drive continuous improvement and ensure compliance is a core part of our culture. This includes:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li>Ensuring full compliance with all ASQA standards and relevant legislation.</li>
+                        <li>Developing and using comprehensive internal audit tools.</li>
+                        <li>Implementing efficient operational strategies and policies.</li>
+                    </ul>
+                `
+            }
+        };
+
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalButton = document.getElementById('close-modal');
+
+        const openModal = (key) => {
+            const data = detailedContent[key];
+            if (data) {
+                modalTitle.textContent = data.title;
+                modalContent.innerHTML = data.content;
+                modal.classList.remove('hidden');
+            }
+        };
+
+        const closeModal = () => {
+            modal.classList.add('hidden');
+        };
+
+        const phase1IndexToModalKey = ['boardEngagement', 'peopleCulture', 'operationalFinancial', 'complianceStandards'];
+        const phase2IndexToModalKey = ['strategicPlanning', 'businessDevelopment', 'operationalExcellence'];
+        const phase3IndexToModalKey = ['executeStrategicPriorities', 'complianceQualityManagement', 'communicationCulture'];
+
+        const phase1Ctx = document.getElementById('phase1Chart').getContext('2d');
+        new Chart(phase1Ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Board & Stakeholder Engagement', 'People & Culture Meetings', 'Operational & Financial Review', 'Compliance & Standards Assessment'],
+                datasets: [{
+                    label: 'Focus Allocation',
+                    data: [35, 30, 20, 15],
+                    backgroundColor: ['#004D40', '#006A60', '#FF8C00', '#D85300'], // Teal and Orange palette
+                    borderColor: '#ffffff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                ...sharedChartOptions,
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const firstElement = elements[0];
+                        const index = firstElement.index;
+                        const key = phase1IndexToModalKey[index];
+                        if (key) {
+                            openModal(key);
+                        }
+                    }
+                }
+            }
+        });
+        
+        const phase2Ctx = document.getElementById('phase2Chart').getContext('2d');
+        new Chart(phase2Ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Strategic Planning & Goal Setting', 'Business Development & Growth', 'Continuous Improvement & Operational Excellence'].map(l => wrapLabel(l, 18)),
+                datasets: [{
+                    label: 'Planning Priority Level',
+                    data: [95, 80, 90],
+                    backgroundColor: ['#FF8C00', '#D85300', '#004D40'], // Orange and Teal palette
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                ...sharedChartOptions,
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const firstElement = elements[0];
+                        const index = firstElement.index;
+                        const key = phase2IndexToModalKey[index];
+                        if (key) {
+                            openModal(key);
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#e5e7eb'
+                        },
+                        ticks: {
+                           color: '#4b5563'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                           color: '#4b5563'
+                        }
+                    }
+                },
+                plugins: {
+                    ...sharedChartOptions.plugins,
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        const phase3Ctx = document.getElementById('phase3Chart').getContext('2d');
+        new Chart(phase3Ctx, {
+            type: 'line',
+            data: {
+                labels: ['Day 61', 'Day 70', 'Day 80', 'Day 90'],
+                datasets: [{
+                    label: 'Strategic Priorities (Initiatives Launched)',
+                    data: [1, 1, 2, 3],
+                    borderColor: '#D85300', // Deep Orange
+                    backgroundColor: 'rgba(216, 83, 0, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Compliance & Quality Management (%)',
+                    data: [75, 85, 95, 100],
+                    borderColor: '#004D40', // Dark Teal
+                    backgroundColor: 'rgba(0, 77, 64, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Communication & Culture Score (out of 100)',
+                    data: [60, 75, 85, 95],
+                    borderColor: '#FF8C00', // Deep Orange Accent
+                    backgroundColor: 'rgba(255, 140, 0, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                ...sharedChartOptions,
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const firstElement = elements[0];
+                        const datasetIndex = firstElement.datasetIndex;
+                        const key = phase3IndexToModalKey[datasetIndex];
+                        if (key) {
+                            openModal(key);
+                        }
+                    }
+                },
+                 scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#e5e7eb'
+                        },
+                        ticks: {
+                           color: '#4b5563'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: '#e5e7eb'
+                        },
+                        ticks: {
+                           color: '#4b5563'
+                        }
+                    }
+                }
+            }
+        });
+        
+        document.getElementById('phase1').addEventListener('click', () => openModal('phase1'));
+        document.getElementById('phase2').addEventListener('click', () => openModal('phase2'));
+        document.getElementById('phase3').addEventListener('click', () => openModal('phase3'));
+        document.getElementById('community').addEventListener('click', () => openModal('community'));
+        document.getElementById('unity').addEventListener('click', () => openModal('unity'));
+        document.getElementById('empathy').addEventListener('click', () => openModal('empathy'));
+        document.getElementById('diversity').addEventListener('click', () => openModal('diversity'));
+        document.getElementById('equity').addEventListener('click', () => openModal('equity'));
+        document.getElementById('integrity').addEventListener('click', () => openModal('integrity'));
+        document.getElementById('goal1').addEventListener('click', () => openModal('goal1'));
+        document.getElementById('goal2').addEventListener('click', () => openModal('goal2'));
+        document.getElementById('goal3').addEventListener('click', () => openModal('goal3'));
+        document.getElementById('goal4').addEventListener('click', () => openModal('goal4'));
+        
+        closeModalButton.addEventListener('click', closeModal);
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
